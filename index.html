@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 | سنة جديدة وإحنا سوا ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a12;
+      --bg-accent: #171226;
+      --gold: #f3cf7a;
+      --rose: #ff758f;
+      --glass: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8f9fa;
+      --text-muted: #c2c5d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #1f1633 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* خلفية النجوم / الثلج */
+    canvas#particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* شاشة الباسورد */
+    #lock-screen {
+      position: relative;
+      z-index: 2;
+      width: min(92%, 400px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .lock-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    #lock-screen h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+
+    #lock-screen p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      font-size: 1.3rem;
+      text-align: center;
+      letter-spacing: 8px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: inherit;
+    }
+
+    .pass-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(243, 207, 122, 0.25);
+    }
+
+    .btn-enter {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose), #d64c7f);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 117, 143, 0.35);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #ff8fa3;
+      min-height: 22px;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* المحتوى الرئيسي بعد الفتح */
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: min(94%, 760px);
+      margin: 40px auto;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #main-content.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .hero-year {
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.8;
+    }
+
+    /* العداد التنازلي */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(243, 207, 122, 0.2);
+      border-radius: 18px;
+      padding: 14px 8px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .time-box small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* رسالة الحب */
+    .letter-title {
+      color: var(--rose);
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .letter-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #f1f2f6;
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    /* بطاقات الأسباب / الأمنيات */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .reason-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .reason-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose);
+    }
+
+    .reason-item h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .reason-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-sign {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <!-- شاشة الباسورد -->
+  <div id="lock-screen">
+    <div class="lock-icon">✨</div>
+    <h1>مكاننا الخاص</h1>
+    <p>اكتب الباسورد عشان تفتح مفاجأة رأس السنة</p>
+    <input
+      type="password"
+      id="passwordInput"
+      class="pass-input"
+      maxlength="4"
+      placeholder="••••"
+      inputmode="numeric"
+    />
+    <button class="btn-enter" onclick="checkPassword()">افتح القلب ❤️</button>
+    <div id="errorMsg" class="error-msg"></div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <div id="main-content">
+    <div class="card">
+      <div class="hero-year">HAPPY NEW YEAR 2027</div>
+      <h2 class="hero-title">كل سنة وإنت أجمل بداية في حياتي</h2>
+      <p class="hero-sub">
+        السنة دي هتبدأ وأنا مطمن إنك جنبي، وإن كل الأيام الجاية هتكون أحلى بوجودك وبضحكتك.
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">00</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="letter-title">رسالة ليك من قلبي 💌</h3>
+      <p class="letter-text">
+كل سنة وإنت طيب يا أغلى حد عندي في الدنيا.
+عدّت سنة بحلوها ومرها، بس وجودك فيها هو اللي خلّى كل لحظة تستاهل.
+أمنيتي في سنة 2027 مش حاجات كتير... بس إنك تفضل بخير، وتفضل قريب من قلبي، وإننا نكمل نحلم ونضحك سوا في كل السنين اللي جاية.
+
+بحبك أكتر مما الكلام يقدر يوصف.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="letter-title">3 حاجات بتخليني أحبك كل يوم أكتر ✨</h3>
+      <div class="reasons-grid">
+        <div class="reason-item">
+          <h3>روحك الهادية</h3>
+          <p>إنك بتعرف تهوّن عليا أي يوم صعب بكلمة واحدة منك.</p>
+        </div>
+        <div class="reason-item">
+          <h3>ضحكتك</h3>
+          <p>هي الحاجة الوحيدة اللي بتخليني أنسى الدنيا وأبتسم غصب عني.</p>
+        </div>
+        <div class="reason-item">
+          <h3>إنك إنت</h3>
+          <p>بتفاصيلك الصغيرة، واهتمامك، وقلبك الأبيض اللي مفيش زيه.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-sign">اتعمل بكل حب عشانك ❤️ — 2027</div>
+  </div>
+
+  <script>
+    const CORRECT_PASS = "2303";
+
+    const lockScreen = document.getElementById("lock-screen");
+    const mainContent = document.getElementById("main-content");
+    const passwordInput = document.getElementById("passwordInput");
+    const errorMsg = document.getElementById("errorMsg");
+
+    function checkPassword() {
+      const value = passwordInput.value.trim();
+      if (value === CORRECT_PASS) {
+        errorMsg.textContent = "";
+        lockScreen.classList.add("hidden");
+        setTimeout(() => {
+          lockScreen.style.display = "none";
+          mainContent.style.display = "block";
+          requestAnimationFrame(() => mainContent.classList.add("visible"));
+        }, 500);
+      } else {
+        errorMsg.textContent = "الباسورد غلط... جرب تاني يا قلبي 🤍";
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    // العداد التنازلي لسنة 2027
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date("2027-01-01T00:00:00");
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          "<div style='grid-column: 1 / -1; color: var(--gold); font-size: 1.3rem;'>🎉 كل سنة وإحنا سوا في 2027! 🎉</div>";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // تأثير النجوم والثلج الهادئ
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let width, height, particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.6,
+        speed: Math.random() * 0.6 + 0.2,
+        opacity: Math.random() * 0.6 + 0.2,
+        color: Math.random() > 0.75 ? "#f3cf7a" : "#ffffff"
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.opacity;
+        ctx.fill();
+
+        p.y += p.speed;
+        if (p.y > height) {
+          p.y = -5;
+          p.x = Math.random() * width;
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
