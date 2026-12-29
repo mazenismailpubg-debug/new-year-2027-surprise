@@ -3,464 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 | سنة جديدة وإحنا سوا ✨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+  <title>2027 | إلى وفاء حبيبة عمري ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #090a12;
-      --bg-accent: #171226;
-      --gold: #f3cf7a;
-      --rose: #ff758f;
-      --glass: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --text-main: #f8f9fa;
-      --text-muted: #c2c5d6;
+      --bg-dark: #160408;
+      --bg-card: rgba(46, 8, 17, 0.78);
+      --border-red: rgba(255, 77, 109, 0.32);
+      --red-main: #ff2e55;
+      --red-soft: #ff758f;
+      --text-main: #fff5f7;
+      --text-muted: #f2c2cb;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top, #1f1633 0%, var(--bg-dark) 65%);
+      background: radial-gradient(circle at top, #4a0918 0%, #1d040b 55%, #0d0104 100%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      line-height: 1.85;
     }
 
-    /* خلفية النجوم / الثلج */
-    canvas#particles {
+    /* قلوب متحركة في الخلفية */
+    .hearts-bg {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 0;
+      overflow: hidden;
     }
-
-    /* شاشة الباسورد */
-    #lock-screen {
-      position: relative;
-      z-index: 2;
-      width: min(92%, 400px);
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 28px;
-      padding: 40px 28px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    #lock-screen.hidden {
-      opacity: 0;
-      transform: scale(0.95);
-      pointer-events: none;
+    .floating-heart {
       position: absolute;
+      bottom: -40px;
+      color: rgba(255, 46, 85, 0.45);
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 46, 85, 0.35));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-115vh) scale(1.25) rotate(25deg); opacity: 0; }
     }
 
-    .lock-icon {
-      font-size: 2.6rem;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: float 3s ease-in-out infinite;
+    /* شاشة الدخول: قلب بيتفتح ورسالة بتطلع */
+    .intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background: radial-gradient(circle at center, #3b0714 0%, #120206 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
+    .intro-gate.hidden { opacity: 0; visibility: hidden; }
 
-    #lock-screen h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--gold);
-    }
-
-    #lock-screen p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .pass-input {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.3);
-      color: #fff;
-      font-size: 1.3rem;
-      text-align: center;
-      letter-spacing: 8px;
-      outline: none;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-      font-family: inherit;
-    }
-
-    .pass-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(243, 207, 122, 0.25);
-    }
-
-    .btn-enter {
-      margin-top: 18px;
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--rose), #d64c7f);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 600;
+    .envelope-heart {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 117, 143, 0.45);
+      background: radial-gradient(circle, rgba(255, 46, 85, 0.28), rgba(255, 46, 85, 0.06));
+      display: grid;
+      place-items: center;
       cursor: pointer;
+      box-shadow: 0 0 40px rgba(255, 46, 85, 0.35);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    .envelope-heart span { font-size: 54px; transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
+    .intro-gate.opening .envelope-heart span { transform: scale(2.4); opacity: 0; }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(255, 46, 85, 0.3); }
+      50% { transform: scale(1.07); box-shadow: 0 0 55px rgba(255, 46, 85, 0.65); }
+    }
+
+    .intro-note {
+      max-width: 440px;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-red);
+      border-radius: 20px;
+      padding: 18px 22px;
+      transform: translateY(18px);
+      opacity: 0;
+      animation: popNote 0.9s ease 0.2s forwards;
+    }
+    @keyframes popNote {
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .open-btn {
+      background: linear-gradient(135deg, #ff2e55, #b50d2d);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
       font-family: inherit;
-      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 46, 85, 0.4);
     }
 
-    .btn-enter:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(255, 117, 143, 0.35);
-    }
-
-    .error-msg {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: #ff8fa3;
-      min-height: 22px;
-    }
-
-    .shake {
-      animation: shake 0.4s ease;
-    }
-
-    /* المحتوى الرئيسي بعد الفتح */
-    #main-content {
-      display: none;
+    /* المحتوى الرئيسي */
+    .container {
       position: relative;
-      z-index: 2;
-      width: min(94%, 760px);
-      margin: 40px auto;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 18px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       opacity: 0;
       transform: translateY(24px);
-      transition: opacity 1s ease, transform 1s ease;
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
-
-    #main-content.visible {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .container.visible { opacity: 1; transform: translateY(0); }
 
     .card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 28px;
-      padding: 36px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-red);
+      border-radius: 24px;
+      padding: 28px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-year {
-      font-size: 0.95rem;
-      letter-spacing: 3px;
-      color: var(--gold);
-      margin-bottom: 10px;
+    .hero { text-align: center; }
+    .tag {
+      display: inline-block;
+      color: var(--red-soft);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
+    h2 { font-size: 1.35rem; color: var(--red-soft); margin-bottom: 14px; text-align: center; }
+    .subtitle { color: var(--text-muted); max-width: 580px; margin: 0 auto 22px; }
 
-    .hero-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      color: #fff;
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 520px;
-      margin: 0 auto 24px;
-      line-height: 1.8;
-    }
-
-    /* العداد التنازلي */
-    .countdown {
+    /* عدادات الزمن */
+    .grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      max-width: 480px;
-      margin: 0 auto;
     }
-
-    .time-box {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(243, 207, 122, 0.2);
-      border-radius: 18px;
-      padding: 14px 8px;
-    }
-
-    .time-box span {
-      display: block;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .time-box small {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
-
-    /* رسالة الحب */
-    .letter-title {
-      color: var(--rose);
-      font-size: 1.4rem;
-      margin-bottom: 16px;
-    }
-
-    .letter-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      line-height: 2;
-      color: #f1f2f6;
-      text-align: right;
-      white-space: pre-line;
-    }
-
-    /* بطاقات الأسباب / الأمنيات */
-    .reasons-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
-
-    .reason-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 16px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .reason-item:hover {
-      transform: translateY(-5px);
-      border-color: var(--rose);
-    }
-
-    .reason-item h3 {
-      color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .reason-item p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .footer-sign {
+    .box {
+      background: rgba(255, 46, 85, 0.09);
+      border: 1px solid rgba(255, 117, 143, 0.25);
+      border-radius: 16px;
+      padding: 14px 10px;
       text-align: center;
+    }
+    .num { font-size: 1.55rem; font-weight: 800; color: #fff; display: block; }
+    .lbl { font-size: 0.82rem; color: var(--text-muted); }
+
+    .letter p { font-size: 1.08rem; margin-bottom: 12px; }
+    .letter p:last-child { margin-bottom: 0; color: var(--red-soft); font-weight: 700; }
+
+    .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .reason {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 117, 143, 0.2);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .reason h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+    .reason p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* ذكرياتنا (جاهز لصور وفاء) */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .memory-slot {
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(255, 117, 143, 0.45);
+      background: rgba(255, 46, 85, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 10px;
-      margin-bottom: 30px;
+      font-size: 0.92rem;
+      overflow: hidden;
     }
+    .memory-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+    footer { text-align: center; color: var(--text-muted); font-size: 0.92rem; }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-5px); }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="hearts-bg" id="heartsBg"></div>
 
-  <canvas id="particles"></canvas>
-
-  <!-- شاشة الباسورد -->
-  <div id="lock-screen">
-    <div class="lock-icon">✨</div>
-    <h1>مكاننا الخاص</h1>
-    <p>اكتب الباسورد عشان تفتح مفاجأة رأس السنة</p>
-    <input
-      type="password"
-      id="passwordInput"
-      class="pass-input"
-      maxlength="4"
-      placeholder="••••"
-      inputmode="numeric"
-    />
-    <button class="btn-enter" onclick="checkPassword()">افتح القلب ❤️</button>
-    <div id="errorMsg" class="error-msg"></div>
+  <!-- شاشة الدخول -->
+  <div class="intro-gate" id="introGate">
+    <div class="envelope-heart" onclick="openSite()" aria-label="افتح القلب">
+      <span>❤️</span>
+    </div>
+    <div class="intro-note">
+      <div class="tag">رسالة إلى وفاء حبيبة عمري</div>
+      <p>في قلب صغير مستني يتفتح عشان يوصلك كلام من القلب لـ 2027.</p>
+    </div>
+    <button class="open-btn" onclick="openSite()">افتح القلب والرسالة 💌</button>
   </div>
 
-  <!-- المحتوى الرئيسي -->
-  <div id="main-content">
-    <div class="card">
-      <div class="hero-year">HAPPY NEW YEAR 2027</div>
-      <h2 class="hero-title">كل سنة وإنت أجمل بداية في حياتي</h2>
-      <p class="hero-sub">
-        السنة دي هتبدأ وأنا مطمن إنك جنبي، وإن كل الأيام الجاية هتكون أحلى بوجودك وبضحكتك.
-      </p>
+  <main class="container" id="mainContent">
+    <section class="card hero">
+      <div class="tag">HAPPY NEW YEAR 2027</div>
+      <h1>إلى وفاء حبيبة عمري ❤️</h1>
+      <p class="subtitle">كل سنة وإنتي معايا يا أغلى حد عندي في الدنيا.</p>
+      <div class="grid-4" id="countdown2027"></div>
+    </section>
 
-      <div class="countdown" id="countdown">
-        <div class="time-box"><span id="days">00</span><small>يوم</small></div>
-        <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
-        <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
-        <div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
-      </div>
-    </div>
+    <section class="card letter">
+      <h2>رسالة إلى وفاء حبيبة عمري ❤️</h2>
+      <p>كل سنة وإنتي معايا يا أغلى حد عندي في الدنيا.</p>
+      <p>عدت سنة بحلوها ومرها، بس وجودك فيها هو اللي خلى كل لحظة تستاهل.</p>
+      <p>أمنيتي في سنة 2027 مش حاجات كتير، بس إنك تفضلي بخير، وتفضلي قريبة من قلبي، وإننا نكمل نحلم ونضحك سوا في كل السنين اللي جاية ومتحرمش منك أبدًا.</p>
+    </section>
 
-    <div class="card">
-      <h3 class="letter-title">رسالة ليك من قلبي 💌</h3>
-      <p class="letter-text">
-كل سنة وإنت طيب يا أغلى حد عندي في الدنيا.
-عدّت سنة بحلوها ومرها، بس وجودك فيها هو اللي خلّى كل لحظة تستاهل.
-أمنيتي في سنة 2027 مش حاجات كتير... بس إنك تفضل بخير، وتفضل قريب من قلبي، وإننا نكمل نحلم ونضحك سوا في كل السنين اللي جاية.
-
-بحبك أكتر مما الكلام يقدر يوصف.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3 class="letter-title">3 حاجات بتخليني أحبك كل يوم أكتر ✨</h3>
-      <div class="reasons-grid">
-        <div class="reason-item">
-          <h3>روحك الهادية</h3>
-          <p>إنك بتعرف تهوّن عليا أي يوم صعب بكلمة واحدة منك.</p>
+    <!-- تايمر البدايات -->
+    <section class="card">
+      <h2>تايمر حكايتنا ⏳</h2>
+      <div class="grid-3">
+        <div class="box">
+          <span class="num" id="meetTimer">--</span>
+          <span class="lbl">من أول مقابلة (1/11/2025)</span>
         </div>
-        <div class="reason-item">
+        <div class="box">
+          <span class="num" id="loveTimer">--</span>
+          <span class="lbl">من أول «بحبك» (7/11/2025)</span>
+        </div>
+        <div class="box">
+          <span class="num" id="gapDays">6</span>
+          <span class="lbl">أيام بين المقابلة وأول «بحبك»</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3 حاجات بتخليني أحبك كل يوم أكتر ✨</h2>
+      <div class="reasons">
+        <div class="reason">
+          <h3>روحك الهادية</h3>
+          <p>إنك بتعرفي تهوّني عليا أي يوم صعب بكلمة واحدة منك.</p>
+        </div>
+        <div class="reason">
           <h3>ضحكتك</h3>
           <p>هي الحاجة الوحيدة اللي بتخليني أنسى الدنيا وأبتسم غصب عني.</p>
         </div>
-        <div class="reason-item">
-          <h3>إنك إنت</h3>
+        <div class="reason">
+          <h3>إنك إنتي</h3>
           <p>بتفاصيلك الصغيرة، واهتمامك، وقلبك الأبيض اللي مفيش زيه.</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="footer-sign">اتعمل بكل حب عشانك ❤️ — 2027</div>
-  </div>
+    <!-- قسم ذكرياتنا: استبدل كل slot بصورة وفاء لما تبعتهم -->
+    <section class="card">
+      <h2>ذكرياتنا 📸</h2>
+      <div class="memories-grid" id="memoriesGrid">
+        <div class="memory-slot"><span>📷</span><span>ذكرى 1 — قريبًا</span></div>
+        <div class="memory-slot"><span>📷</span><span>ذكرى 2 — قريبًا</span></div>
+        <div class="memory-slot"><span>📷</span><span>ذكرى 3 — قريبًا</span></div>
+      </div>
+    </section>
+
+    <footer>اتعمل بكل حب عشانك يا وفاء ❤️ — 2027</footer>
+  </main>
 
   <script>
-    const CORRECT_PASS = "2303";
-
-    const lockScreen = document.getElementById("lock-screen");
-    const mainContent = document.getElementById("main-content");
-    const passwordInput = document.getElementById("passwordInput");
-    const errorMsg = document.getElementById("errorMsg");
-
-    function checkPassword() {
-      const value = passwordInput.value.trim();
-      if (value === CORRECT_PASS) {
-        errorMsg.textContent = "";
-        lockScreen.classList.add("hidden");
-        setTimeout(() => {
-          lockScreen.style.display = "none";
-          mainContent.style.display = "block";
-          requestAnimationFrame(() => mainContent.classList.add("visible"));
-        }, 500);
-      } else {
-        errorMsg.textContent = "الباسورد غلط... جرب تاني يا قلبي 🤍";
-        lockScreen.classList.remove("shake");
-        void lockScreen.offsetWidth;
-        lockScreen.classList.add("shake");
-        passwordInput.value = "";
-        passwordInput.focus();
-      }
+    function openSite() {
+      const gate = document.getElementById('introGate');
+      const main = document.getElementById('mainContent');
+      gate.classList.add('opening');
+      setTimeout(() => {
+        gate.classList.add('hidden');
+        main.classList.add('visible');
+      }, 450);
     }
 
-    passwordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") checkPassword();
-    });
-
-    // العداد التنازلي لسنة 2027
-    function updateCountdown() {
-      const now = new Date();
-      const target = new Date("2027-01-01T00:00:00");
-      const diff = target - now;
-
-      if (diff <= 0) {
-        document.getElementById("countdown").innerHTML =
-          "<div style='grid-column: 1 / -1; color: var(--gold); font-size: 1.3rem;'>🎉 كل سنة وإحنا سوا في 2027! 🎉</div>";
-        return;
-      }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / 1000 / 60) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-
-    // تأثير النجوم والثلج الهادئ
-    const canvas = document.getElementById("particles");
-    const ctx = canvas.getContext("2d");
-    let width, height, particles = [];
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    for (let i = 0; i < 65; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.2 + 0.6,
-        speed: Math.random() * 0.6 + 0.2,
-        opacity: Math.random() * 0.6 + 0.2,
-        color: Math.random() > 0.75 ? "#f3cf7a" : "#ffffff"
-      });
+    // توليد قلوب متحركة
+    const heartsBg = document.getElementById('heartsBg');
+    const heartGlyphs = ['❤️', '💖', '💕', '♥️'];
+    for (let i = 0; i < 24; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = heartGlyphs[i % heartGlyphs.length];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (14 + Math.random() * 20) + 'px';
+      h.style.animationDuration = (7 + Math.random() * 8) + 's';
+      h.style.animationDelay = (-Math.random() * 10) + 's';
+      heartsBg.appendChild(h);
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.opacity;
-        ctx.fill();
+    const meetDate = new Date('2025-11-01T00:00:00');
+    const loveDate = new Date('2025-11-07T00:00:00');
+    const newYear2027 = new Date('2027-01-01T00:00:00');
 
-        p.y += p.speed;
-        if (p.y > height) {
-          p.y = -5;
-          p.x = Math.random() * width;
-        }
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
+    function formatElapsed(fromDate) {
+      const diff = Math.max(0, Date.now() - fromDate.getTime());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      return `${days} يوم · ${String(hours).padStart(2, '0')}س ${String(mins).padStart(2, '0')}د`;
     }
-    animate();
+
+    function updateTimers() {
+      document.getElementById('meetTimer').textContent = formatElapsed(meetDate);
+      document.getElementById('loveTimer').textContent = formatElapsed(loveDate);
+
+      const rem = Math.max(0, newYear2027.getTime() - Date.now());
+      const d = String(Math.floor(rem / 86400000)).padStart(2, '0');
+      const h = String(Math.floor((rem % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, '0');
+
+      document.getElementById('countdown2027').innerHTML = `
+        <div class="box"><span class="num">${d}</span><span class="lbl">يوم</span></div>
+        <div class="box"><span class="num">${h}</span><span class="lbl">ساعة</span></div>
+        <div class="box"><span class="num">${m}</span><span class="lbl">دقيقة</span></div>
+        <div class="box"><span class="num">${s}</span><span class="lbl">ثانية</span></div>
+      `;
+    }
+
+    updateTimers();
+    setInterval(updateTimers, 1000);
   </script>
 </body>
 </html>
