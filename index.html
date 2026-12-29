@@ -6,7 +6,7 @@
   <title>2027 | إلى وفاء حبيبة عمري ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #160408;
@@ -62,55 +62,203 @@
       justify-content: center;
       gap: 20px;
       padding: 24px;
-      background: radial-gradient(circle at center, #3b0714 0%, #120206 100%);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(119, 18, 37, 0.75), transparent 58%),
+        radial-gradient(circle at 50% 50%, #3b0714 0%, #20060c 68%, #100206 100%);
       transition: opacity 0.8s ease, visibility 0.8s ease;
     }
     .intro-gate.hidden { opacity: 0; visibility: hidden; }
+    .intro-gate::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.11;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
 
-    .envelope-heart {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 117, 143, 0.45);
-      background: radial-gradient(circle, rgba(255, 46, 85, 0.28), rgba(255, 46, 85, 0.06));
+    .intro-stage {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 450px);
+      text-align: center;
+      transform: translateY(-1.5vh);
+    }
+    .intro-title {
+      color: #fff3e6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: clamp(34px, 7vh, 58px);
+      text-shadow: 0 3px 24px rgba(255, 219, 180, 0.12);
+    }
+    .envelope-button {
+      display: block;
+      position: relative;
+      width: min(76vw, 430px);
+      aspect-ratio: 1.62;
+      margin: 0 auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 28px 30px rgba(0, 0, 0, 0.48));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .envelope-button:focus-visible {
+      outline: 2px solid #f3cb83;
+      outline-offset: 10px;
+      border-radius: 8px;
+    }
+    .envelope {
+      position: absolute;
+      inset: 0;
+      perspective: 1000px;
+    }
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background:
+        linear-gradient(145deg, rgba(255, 113, 127, 0.22), transparent 34%),
+        linear-gradient(120deg, #a71938 0%, #801027 48%, #690b20 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 211, 183, 0.25),
+        inset 0 -12px 24px rgba(48, 0, 10, 0.25);
+    }
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        linear-gradient(135deg, #a51836 0%, #88112c 50%, #650b20 100%);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 -2px 3px rgba(25, 0, 5, 0.22));
+    }
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.38;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 58 0 100M50 58 100 100' fill='none' stroke='%23f4a1a0' stroke-opacity='.42' stroke-width='.35'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 4;
+      height: 60%;
+      background: linear-gradient(155deg, #b62945 0%, #94152e 55%, #771027 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      transition: transform 900ms cubic-bezier(.2,.72,.2,1), z-index 0s 450ms;
+      backface-visibility: hidden;
+      filter: drop-shadow(0 8px 7px rgba(31, 0, 7, 0.35));
+    }
+    .letter-slip {
+      position: absolute;
+      z-index: 2;
+      top: 7%;
+      left: 8%;
+      width: 84%;
+      height: 65%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      padding-top: 9%;
+      border-radius: 3px;
+      color: #7c1c2a;
+      background: linear-gradient(145deg, #fff5e8, #e8cdb5);
+      box-shadow: 0 2px 12px rgba(30, 0, 5, 0.24);
+      transform: translateY(25%);
+      transition: transform 950ms cubic-bezier(.18,.8,.25,1);
+    }
+    .letter-slip strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-weight: 600;
+    }
+    .letter-slip small {
+      font-size: 0.7rem;
+      color: #9c5960;
+      letter-spacing: 0.08em;
+    }
+    .slip-heart {
+      color: #ae213c;
+      font-size: 1.1rem;
+    }
+    .wax-seal {
+      position: absolute;
+      z-index: 5;
+      top: 57%;
+      left: 50%;
+      width: clamp(58px, 16vw, 76px);
+      aspect-ratio: 1;
       display: grid;
       place-items: center;
-      cursor: pointer;
-      box-shadow: 0 0 40px rgba(255, 46, 85, 0.35);
-      animation: pulseGlow 2s ease-in-out infinite;
+      border-radius: 48% 48% 50% 50%;
+      background: radial-gradient(circle at 32% 25%, #fff0bd 0%, #e9bd73 28%, #a66c30 64%, #66401e 100%);
+      box-shadow:
+        0 5px 10px rgba(27, 0, 5, 0.52),
+        inset 0 2px 2px rgba(255, 246, 202, 0.8),
+        inset 0 -4px 5px rgba(88, 43, 13, 0.64);
+      transform: translate(-50%, -50%);
+      transition: transform 450ms ease, opacity 350ms ease;
     }
-    .envelope-heart span { font-size: 54px; transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
-    .intro-gate.opening .envelope-heart span { transform: scale(2.4); opacity: 0; }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(255, 46, 85, 0.3); }
-      50% { transform: scale(1.07); box-shadow: 0 0 55px rgba(255, 46, 85, 0.65); }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255, 239, 191, 0.7);
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 2px rgba(122, 74, 26, 0.35);
     }
-
-    .intro-note {
-      max-width: 440px;
-      text-align: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-red);
-      border-radius: 20px;
-      padding: 18px 22px;
-      transform: translateY(18px);
+    .wax-seal svg {
+      position: relative;
+      width: 56%;
+      overflow: visible;
+      filter: drop-shadow(0 1px 1px rgba(87, 47, 19, 0.65));
+    }
+    .envelope-button:hover .wax-seal {
+      box-shadow:
+        0 7px 15px rgba(27, 0, 5, 0.58),
+        inset 0 2px 2px rgba(255, 246, 202, 0.9),
+        inset 0 -4px 5px rgba(88, 43, 13, 0.64);
+    }
+    .intro-gate.opening .envelope-flap {
+      z-index: 2;
+      transform: rotateX(180deg);
+    }
+    .intro-gate.opening .letter-slip {
+      transform: translateY(-30%);
+    }
+    .intro-gate.opening .wax-seal {
       opacity: 0;
-      animation: popNote 0.9s ease 0.2s forwards;
+      transform: translate(-50%, -50%) scale(0.55);
     }
-    @keyframes popNote {
-      to { transform: translateY(0); opacity: 1; }
+    .intro-gate.opening .intro-title {
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 300ms ease, transform 300ms ease;
     }
-    .open-btn {
-      background: linear-gradient(135deg, #ff2e55, #b50d2d);
-      color: #fff;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 46, 85, 0.4);
+    .intro-title {
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* المحتوى الرئيسي */
@@ -220,14 +368,24 @@
 
   <!-- شاشة الدخول -->
   <div class="intro-gate" id="introGate">
-    <div class="envelope-heart" onclick="openSite()" aria-label="افتح القلب">
-      <span>❤️</span>
+    <div class="intro-stage">
+      <p class="intro-title">Open it</p>
+      <button class="envelope-button" type="button" onclick="openSite()" aria-label="افتحي الرسالة" aria-expanded="false">
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-back"></span>
+          <span class="letter-slip"><span class="slip-heart">♥</span><strong>وفاء</strong><small>لكِ وحدك</small></span>
+          <span class="envelope-pocket"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 54 9.5 31.7C-1 19.8 15.1 3.5 27 14.2L32 18.8l5-4.6C48.9 3.5 65 19.8 54.5 31.7L32 54Z" fill="none" stroke="#fff0bd" stroke-width="3.1" stroke-linejoin="round"/>
+              <path d="M32 48 13.7 29.9C5.9 21.6 17.2 10.1 25.5 17.6L32 23.5l6.5-5.9c8.3-7.5 19.6 4 11.8 12.3L32 48Z" fill="none" stroke="#815321" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="sr-only">اضغطي لفتح الظرف</span>
+      </button>
     </div>
-    <div class="intro-note">
-      <div class="tag">رسالة إلى وفاء حبيبة عمري</div>
-      <p>في قلب صغير مستني يتفتح عشان يوصلك كلام من القلب لـ 2027.</p>
-    </div>
-    <button class="open-btn" onclick="openSite()">افتح القلب والرسالة 💌</button>
   </div>
 
   <main class="container" id="mainContent">
@@ -299,11 +457,16 @@
     function openSite() {
       const gate = document.getElementById('introGate');
       const main = document.getElementById('mainContent');
+      const envelopeButton = gate.querySelector('.envelope-button');
+      if (gate.classList.contains('opening')) return;
+      envelopeButton.disabled = true;
+      envelopeButton.setAttribute('aria-expanded', 'true');
       gate.classList.add('opening');
       setTimeout(() => {
         gate.classList.add('hidden');
         main.classList.add('visible');
-      }, 450);
+        gate.setAttribute('aria-hidden', 'true');
+      }, 1050);
     }
 
     // توليد قلوب متحركة
